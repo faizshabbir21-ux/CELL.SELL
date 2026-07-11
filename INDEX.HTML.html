@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CELL.SELL - Online Mobile Store</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #1a1a2e;
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a:hover {
+            color: #e94560;
+            transition: 0.3s;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.8)), url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 60vh;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-btn {
+            background-color: #e94560;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background-color: #ff5271;
+            transform: scale(1.05);
+        }
+
+        /* Products Section */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: #e94560;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            width: 150px;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-specs {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+        }
+
+        .buy-btn {
+            background-color: #1a1a2e;
+            color: white;
+            width: 100%;
+            padding: 0.7rem 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background-color: #e94560;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a2e;
+            color: #a0a0a5;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul li {
+                margin: 0 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">CELL.SELL</div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Upgrade to the Future</h1>
+        <p>Explore the latest smartphones with cutting-edge technology, stunning displays, and unbeatable prices.</p>
+        <a href="#shop" class="cta-btn">Shop Latest Deals</a>
+    </section>
+
+    <main class="container" id="shop">
+        <h2 class="section-title">Featured Smartphones</h2>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="
+				[11:12 AM, 7/11/2026] Faiz shabbir: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phonix - Online Mobile Store</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #1a1a2e;
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+          …
+[11:40 AM, 7/11/2026] Faiz shabbir: Thori dair main krta ho call
+[11:43 AM, 7/11/2026] Faiz shabbir: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cell.sell - Online Mobile Store</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #1a1a2e;
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+       …
+[11:53 AM, 7/11/2026] Faiz shabbir: <!-- Add this code at the bottom of your HTML file, right before the closing </body> tag -->
+
+<footer class="site-footer">
+    <div class="footer-container">
+        
+        <!-- Column 1: Brand Info -->
+        <div class="footer-column brand-info">
+            <h2 class="footer-logo">cell.sell</h2>
+            <p>Your premium online destination for the latest smartphones, genuine mobile accessories, and expert repair services.</p>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#shop">Shop Phones</a></li>
+                <li><a href="#support">Get Help</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3: Contact Support -->
+        <div class="footer-column">
+            <h3>Support Contact</h3>
+            <p><strong>Phone:</strong> <a href="tel:920053556" class="footer-link">920 053 556</a></p>
+            <p><strong>Email:</strong> <a href="mailto:faiz.shabbir@cell-sell.com" class="footer-link">faiz.shabbir@cell-sell.com</a></p>
+            <p><strong>Hours:</strong> 24/7 Online Support</p>
+        </div>
+
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 cell.sell Mobile Store. All rights reserved.</p>
+    </div>
+</footer>
+
+<style>
+    /* CSS Styles for the Footer - Add these inside your existing <style> tag */
+    .site-footer {
+        background-color: #1a1a2e;
+        color: #a0a0a5;
+        padding: 4rem 2rem 1.5rem 2rem;
+        font-size: 0.95rem;
+        margin-top: 4rem;
+        border-top: 3px solid #e94560;
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 3rem;
+        padding-bottom: 2rem;
+    }
+
+    .footer-column h3 {
+        color: #ffffff;
+        font-size: 1.2rem;
+        margin-bottom: 1.2rem;
+        position: relative;
+    }
+
+    .footer-column h3::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 35px;
+        height: 2px;
+        background-color: #e94560;
+    }
+
+    .footer-logo {
+        color: #e94560;
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+
+    .brand-info p {
+        line-height: 1.6;
+    }
+
+    .footer-column ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-column ul li {
+        margin-bottom: 0.7rem;
+    }
+
+    .footer-column ul li a {
+        transition: color 0.2s ease;
+    }
+
+    .footer-column ul li a:hover {
+        color: #e94560;
+    }
+
+    .footer-column p {
+        margin-bottom: 0.7rem;
+    }
+
+    .footer-link {
+        color: #ffffff;
+        font-weight: 500;
+        transition: color 0.2s ease;
+    }
+
+    .footer-link:hover {
+        color: #e94560;
+        text-decoration: underline;
+    }
+
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-top: 1.5rem;
+        border-top: 1px solid #2d2d44;
+        text-align: center;
+        font-size: 0.85rem;
+    }
+
+    /* Mobile Layout Adjustment */
+    @media (max-width: 768px) {
+        .footer-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            text-align: center;
+        }
+        .footer-column h3::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+</style>
